@@ -21,6 +21,7 @@ from .analyzer import StockAnalyzer
 from .volatility import VolatilityForecaster, VolReport
 from .garch import GarchForecaster, GarchForecast
 from .sizing import PositionSizer
+from .backtest import Backtester, BacktestResult
 
 
 @dataclass
@@ -31,6 +32,7 @@ class PipelineResult:
     vol_report: VolReport
     garch: GarchForecast
     sizing: Optional[pd.DataFrame] = None
+    backtest: Optional[BacktestResult] = None
 
     def summary(self) -> str:
         s = self.garch.annualized_summary
@@ -67,7 +69,8 @@ class StockPipeline:
             horizon: int = 10, target_vol: float = 0.15,
             expected_annual_return: Optional[float] = None,
             prices: Optional[pd.DataFrame] = None,
-            show_dashboard: bool = True, conservative: bool = True) -> PipelineResult:
+            show_dashboard: bool = True, conservative: bool = True,
+            backtest: bool = False) -> PipelineResult:
         """
         Exécute tout le flux.
 
@@ -123,8 +126,17 @@ class StockPipeline:
                 target_vol=target_vol, conservative=conservative)
             sizing_df = ps.report(expected_annual_return=expected_annual_return)
 
+        # 5) Backtest (optionnel) ---------------------------------------------
+        bt_result = None
+        if backtest:
+            print("\n   • Backtest (vol targeting vs buy & hold)...")
+            bt = Backtester(base[["Date", "Close"]], target_vol=target_vol)
+            bt_result = bt.run()
+            print(bt_result.summary())
+
         result = PipelineResult(
             ticker=self.ticker, last_price=last_price,
-            vol_report=vol_report, garch=garch_fc, sizing=sizing_df)
+            vol_report=vol_report, garch=garch_fc, sizing=sizing_df,
+            backtest=bt_result)
         print(result.summary())
         return result

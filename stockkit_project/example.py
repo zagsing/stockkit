@@ -20,6 +20,7 @@ def main():
         target_vol=0.15,          # vol cible du portefeuille (15 %/an)
         expected_annual_return=0.10,   # hypothèse pour Kelly (optionnel)
         show_dashboard=True,      # graphique interactif Plotly
+        backtest=True,            # compare vol targeting vs buy & hold (frais inclus)
     )
 
     # === Option B : composant par composant ==================================

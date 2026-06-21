@@ -22,14 +22,17 @@ from .analyzer import StockAnalyzer
 from .volatility import VolatilityForecaster
 from .garch import GarchForecaster
 from .sizing import PositionSizer
+from .backtest import Backtester, BacktestResult
 from .pipeline import StockPipeline, PipelineResult
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 __all__ = [
     "StockAnalyzer",
     "VolatilityForecaster",
     "GarchForecaster",
     "PositionSizer",
+    "Backtester",
+    "BacktestResult",
     "StockPipeline",
     "PipelineResult",
 ]

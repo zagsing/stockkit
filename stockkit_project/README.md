@@ -42,10 +42,11 @@ stockkit_project/
     ├── volatility.py       ← VolatilityForecaster : HAR / EWMA / ML comparés
     ├── garch.py            ← GarchForecaster : GARCH/EGARCH + intervalles de confiance
     ├── sizing.py           ← PositionSizer : vol targeting / risque fixe / Kelly
+    ├── backtest.py         ← Backtester : vol targeting vs buy & hold, frais inclus
     └── pipeline.py         ← StockPipeline : orchestre tout, charge les données 1 fois
 ```
 
-## Les quatre briques
+## Les cinq briques
 
 | Module | Rôle | Idée clé |
 |---|---|---|
@@ -53,6 +54,7 @@ stockkit_project/
 | `VolatilityForecaster` | Prévoit la volatilité réalisée | Compare le ML à 3 baselines (persistance, EWMA, HAR) |
 | `GarchForecaster` | GARCH/EGARCH | Fournit des **intervalles de confiance** sur la vol |
 | `PositionSizer` | Taille de position | Plus la vol prévue est haute, plus la position est petite |
+| `Backtester` | Test historique | Mesure la valeur réelle de la stratégie, **frais inclus** |
 
 ## Philosophie : l'honnêteté avant la performance
 
@@ -77,9 +79,9 @@ Persistance   0.0566  0.0750  1.1704  0.2322
 
 ## Pistes d'extension
 
-- **Backtest** avec coûts de transaction (mesurer la valeur économique réelle).
 - **Données exogènes** : taux, indices sectoriels, sentiment d'actualités (NLP).
 - **EGARCH / GJR-GARCH** pour mieux capter l'effet de levier.
+- **Multi-actifs** : backtest d'un portefeuille avec corrélations.
 
 ---
 
